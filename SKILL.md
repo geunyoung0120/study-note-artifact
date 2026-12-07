@@ -213,6 +213,16 @@ CLI를 다시 열면 이전 대화가 남아 있지 않다. 그래서 `~/Documen
 - 도구: `scripts/bigblock.py`의 `apply(html, note, blocks)`(CSS·JS는 같은 폴더의 `bigblock.css`, `bigblock.js`). 노트 `src/bigblocks.py`에 `BLOCKS`(page, q, summary, recalls)를 두고 build.py가 embed() 뒤에 부른다.
 - 문제를 바꾸면 저장된 답이 다른 문제에 붙어 보일 수 있으므로, 게시 후 사용자에게 ⚙️ 설정 → 문제 초기화를 안내한다.
 
+### 6-2. 대단원 '먼저 읽기' 쪽 — 이야기처럼 술술
+
+사용자 피드백: "책 읽듯이 술술 읽히는 느낌이 아니고 하나하나 생각하며 읽어야 한다." 공부 쪽은 밀도가 높고 상자·문제로 흐름이 끊기므로, **대단원마다 맨 앞에 문제 없는 이야기 쪽(약 10분)을 하나 둔다.** 철학 1 대단원으로 시험한 뒤 사용자가 "좋다, 다른 것들도 이렇게 해"라고 했다.
+
+- 마크업: `<section class="page read" id="read-N" data-group="그 대단원" data-num="읽기" data-title="N. 먼저 읽기 · 부제">`. 대단원 첫 쪽 바로 앞에 둔다. 그러면 대단원 핵심 질문 상자가 이 쪽 맨 위에 붙는다. `check_qrule.py`는 `read-` 쪽을 검사하지 않는다. 대단원 쪽 수(4쪽 등)에는 세지 않는다.
+- 구조: eyebrow "먼저 읽기 · 약 10분" → 제목 → lead("문제도, 외울 것도 없는 쪽입니다. 흐름만 잡으세요") → `<div class="story">` 안에 소제목 5~7개와 문단 → 마지막 `<p class="next">`에 다음 쪽들이 각각 무엇을 확인하는지 한 줄씩.
+- 글: 사람·사건·질문이 앞 문단에서 다음 문단으로 이어지는 이야기다. "왜 그 질문이 생겼나 → 그 답이 무엇을 바꿨나 → 무엇이 남았나"를 따라간다. 개념 나열 금지, 짧은 문장, 핵심 개념은 굵게 하고 그 자리에서 풀어 말한다. 원문 위치 번호·통계 표·공식은 뒤 쪽 몫이다. **사실은 그 대단원 본문에 나온 것만** 쓴다. 3,500~5,000자.
+- 보기: 그림·위젯·상자·문제 없이 사진만 2~4장 작게(`PH(key, 캡션, "small")`, 최대 폭 240px). 글은 폭 720px, 줄 간격 2로 책처럼 보이게 한다. CSS:
+  `.page.read .story{max-width:720px;margin:0 auto}.page.read .story p{font-size:1.06em;line-height:2;margin:0 0 1.15em}.page.read .ph.small{max-width:240px;margin:.4em auto 1.2em}.page.read .ph.small img{max-height:280px;width:100%;object-fit:cover}.page.read .story .next{color:var(--muted);font-size:.95em;border-top:1px solid var(--line);padding-top:1em;margin-top:2em}`
+
 ### 7. 용어와 문체 — 완전 초보 기준
 
 - 어려운 용어는 **처음 나올 때뿐 아니라 계속** `.t`로 감싼다. 사용자는 이미 배운 용어도 다시 확인하고 싶어 한다.

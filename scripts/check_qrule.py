@@ -35,7 +35,7 @@ def main():
     h = open(path, encoding="utf-8").read()
     bad, n_pages, n_mc, n_rec = [], 0, 0, 0
     for pid, is_test, body in pages(h):
-        if pid in SKIP or (prefixes and not any(pid.startswith(p) for p in prefixes)):
+        if pid in SKIP or pid.startswith("read-") or (prefixes and not any(pid.startswith(p) for p in prefixes)):
             continue
         qs = questions(body)
         n_pages += 1

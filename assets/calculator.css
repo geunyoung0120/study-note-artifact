@@ -1,0 +1,29 @@
+.ncalc{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:44;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-family:var(--f-body)}
+body:has(#chat:not([hidden])) .ncalc{right:calc(min(400px,100vw) + 16px)}
+.ncalc-fab{font:inherit;font-size:14.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px;padding:10px 15px;border-radius:99px;border:1px solid var(--accent);background:var(--accent);color:var(--surface);cursor:pointer;box-shadow:0 8px 22px rgba(10,20,30,.25)}
+.ncalc-fab:hover{filter:brightness(1.08)}.ncalc-fab:focus-visible,.ncalc button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ncalc-p{width:min(340px,calc(100vw - 32px));max-height:calc(100dvh - 92px);overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 14px 40px rgba(10,20,30,.3)}
+.ncalc-p[hidden]{display:none}
+.ncalc-h{display:flex;align-items:center;gap:6px;margin-bottom:8px}.ncalc-h b{font-size:14px;margin-right:auto}
+.ncalc-mini{font:inherit;font-size:12px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.ncalc-mini:disabled{opacity:.45;cursor:default}
+.ncalc-x{font:inherit;font-size:18px;line-height:1;width:28px;height:28px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
+.ncalc-d{background:var(--code-bg);border-radius:10px;padding:8px 10px;margin-bottom:8px}
+.ncalc-e{display:block;width:100%;min-height:26px;outline:0;color:var(--code-ink);font-family:var(--f-mono);font-size:16px;line-height:1.5;white-space:pre;overflow-x:auto;overflow-y:hidden;cursor:text;scrollbar-width:none;border-radius:4px}
+.ncalc-e:focus-visible{box-shadow:0 0 0 2px var(--blue)}.ncalc-e em{font-style:normal;font-size:12.5px;color:var(--muted);font-family:var(--f-body)}
+.ncalc-c{display:inline-block;width:0;height:1.1em;vertical-align:-.15em;border-left:2px solid transparent;margin-right:-2px}.ncalc-e:focus .ncalc-c{border-left-color:var(--accent);animation:ncalc-b 1s steps(1) infinite}@keyframes ncalc-b{50%{border-left-color:transparent}}
+.ncalc-r{font-family:var(--f-mono);font-size:22px;font-weight:500;text-align:right;min-height:32px;line-height:1.45;overflow-wrap:anywhere;color:var(--code-ink)}.ncalc-r.err{font-size:13px;font-family:var(--f-body);color:var(--bad);padding-top:6px}.ncalc-r.pv{opacity:.55}
+.ncalc-g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.ncalc-g button{font-family:var(--f-mono);font-size:13.5px;min-height:44px;padding:2px 1px;line-height:1.15;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.ncalc-g button:hover{border-color:var(--accent)}.ncalc-g button.n{background:var(--surface);font-size:16px;font-weight:500}.ncalc-g button.o{background:var(--blue-soft);color:var(--blue);font-size:16px}.ncalc-g button.c{background:var(--bad-soft);color:var(--bad)}.ncalc-g button.eq{background:var(--accent);border-color:var(--accent);color:var(--surface);font-size:18px;font-weight:700;grid-column:span 2}.ncalc-g button.w{grid-column:span 2}
+.ncalc-g small{display:block;font-size:10.5px;font-weight:500;margin-top:2px;opacity:.72;letter-spacing:.02em}.ncalc.touch small,.ncalc.touch kbd,.ncalc.touch .ncalc-note{display:none}
+.ncalc-mini kbd{font-family:var(--f-mono);font-size:10px;opacity:.7}.ncalc-note{font-size:11px;color:var(--muted);margin-left:auto;align-self:center}
+.ncalc-tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ncalc-hist{margin-top:8px;max-height:132px;overflow:auto;border-top:1px solid var(--line);padding-top:6px;font-family:var(--f-mono);font-size:12.5px}.ncalc-hist[hidden]{display:none}.ncalc-hist button{display:block;width:100%;text-align:left;font:inherit;background:none;border:0;border-radius:6px;padding:3px 5px;color:var(--ink);cursor:pointer;overflow-wrap:anywhere}.ncalc-hist button:hover{background:var(--bg)}.ncalc-hist p{margin:0;color:var(--muted);font-family:var(--f-body)}
+@media (max-width:640px){body:has(#chat:not([hidden])) .ncalc{display:none}}
+@media print{.ncalc{display:none}}
+
+/* 용어 서랍이 나오면 계산기를 같은 속도로 왼쪽으로 민다 */
+.ncalc{transition:transform .24s var(--toc-ease,ease)}
+@media (hover:hover) and (pointer:fine){body.gl-open .ncalc{transform:translateX(calc(-1*var(--glw,340px)))}}
+@media (prefers-reduced-motion:reduce){.ncalc{transition:none}}

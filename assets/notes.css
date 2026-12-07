@@ -1,0 +1,36 @@
+/* 필기 도구 */
+@media (min-width:701px){.wrap{padding-left:max(64px,env(safe-area-inset-left,0px));padding-right:max(64px,env(safe-area-inset-right,0px))}}
+/* 목차가 나오면 필기 막대와 패널을 같은 속도로 오른쪽으로 민다 */
+.nrail,.nlist{transition:transform .24s var(--toc-ease,ease)}body.toc-open .nrail,body.toc-open .nlist{transform:translateX(var(--tocw,320px))}
+@media (prefers-reduced-motion:reduce){.nrail,.nlist{transition:none}}
+section.page{position:relative}
+.nrail{position:fixed;left:0;top:92px;z-index:43;display:flex;flex-direction:column;gap:2px;padding:6px 4px;background:var(--surface);border:1px solid var(--line);border-left:0;border-radius:0 12px 12px 0;box-shadow:0 6px 18px rgba(10,20,30,.14);font-family:var(--f-body)}
+.nrail button{position:relative;width:40px;height:36px;border:0;border-radius:8px;background:transparent;color:var(--ink);font-size:17px;line-height:1;cursor:pointer;padding:0}
+.nrail button:hover{background:var(--bg)}.nrail button.on{background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent)}.nrail button:focus-visible{outline:2px solid var(--blue)}
+.nrail button>b{position:absolute;right:2px;bottom:1px;font:700 9.5px/1 var(--f-mono);color:var(--muted)}
+.nrail .sep{height:1px;background:var(--line);margin:3px 4px}
+.nrail .cols{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;padding:4px 5px}.nrail .cols button{width:14px;height:14px;border-radius:50%;justify-self:center}.nrail .cols button.on{box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--ink)}
+.nrail .hint{font:700 9.5px/1 var(--f-mono);color:var(--muted);text-align:center}
+.nrail-t{display:none}
+@media (max-width:700px){.nrail{top:118px}.nrail.shut>:not(.nrail-t){display:none}.nrail-t{display:block}}
+mark.nm{color:inherit;background:none;border-radius:2px;padding:0}
+mark.nm-h.c1{background:rgba(255,226,70,var(--mark-a,.55))}mark.nm-h.c2{background:rgba(120,230,140,var(--mark-a,.5))}mark.nm-h.c3{background:rgba(255,150,190,var(--mark-a,.5))}mark.nm-h.c4{background:rgba(120,190,255,var(--mark-a,.5))}
+mark.nm-u.c1{text-decoration:underline 2.5px #E2A400;text-underline-offset:3px}mark.nm-u.c2{text-decoration:underline 2.5px #2FA35A;text-underline-offset:3px}mark.nm-u.c3{text-decoration:underline 2.5px #E0407F;text-underline-offset:3px}mark.nm-u.c4{text-decoration:underline 2.5px #2D7FD6;text-underline-offset:3px}
+.nlayer{position:absolute;left:0;top:0;width:0;height:0;z-index:6}.npen{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
+.npen .hit{stroke:transparent;stroke-width:14;fill:none}.npen .ink{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.nnote{position:absolute;width:190px;border-radius:3px 3px 12px 3px;box-shadow:0 6px 16px rgba(10,20,30,.28);color:#2B2410;font-family:var(--f-body);font-size:13.5px;line-height:1.5}
+.nnote.c1{background:#FFEF9E}.nnote.c2{background:#C6F2CC}.nnote.c3{background:#FFD0E0}.nnote.c4{background:#CDE6FF}
+.nnote header{display:flex;align-items:center;gap:2px;padding:3px 4px 2px 8px;cursor:grab;background:rgba(0,0,0,.06);border-radius:3px 3px 0 0;font-size:11px;touch-action:none}.nnote header span{margin-right:auto;opacity:.65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nnote header button{border:0;background:none;color:inherit;font-size:13px;line-height:1;cursor:pointer;width:20px;height:20px;padding:0;border-radius:4px}.nnote header button:hover{background:rgba(0,0,0,.1)}
+.nnote textarea{display:block;width:100%;min-height:70px;resize:vertical;border:0;outline:0;background:transparent;color:inherit;font:inherit;padding:6px 8px 8px}.nnote .nqt{font-size:11.5px;opacity:.7;padding:4px 8px 0;border-left:0;font-style:italic}
+.nnote.fold{width:30px}.nnote.fold textarea,.nnote.fold .nqt,.nnote.fold header span,.nnote.fold [data-a=del]{display:none}.nnote.fold header{padding:3px;justify-content:center;border-radius:3px}
+.npop{position:fixed;z-index:62;display:flex;gap:2px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 22px rgba(10,20,30,.25)}.npop button{border:0;background:none;width:32px;height:30px;border-radius:7px;font-size:15px;cursor:pointer;color:var(--ink)}.npop button:hover{background:var(--bg)}
+.nlist{position:fixed;left:52px;top:92px;bottom:20px;z-index:46;width:min(330px,calc(100vw - 64px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 34px rgba(10,20,30,.28);display:flex;flex-direction:column;font-size:14px;font-family:var(--f-body)}.nlist[hidden]{display:none}
+.nlist>header{display:flex;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}.nlist>header b{margin-right:auto}.nlist>header button{border:0;background:var(--bg);color:var(--ink);width:26px;height:26px;border-radius:50%;cursor:pointer}
+.nlist .body{overflow:auto;padding:8px 12px;flex:1}.nlist h4{margin:12px 0 4px;font-size:13px;color:var(--accent)}.nlist h4:first-child{margin-top:0}.nlist .it{display:block;width:100%;text-align:left;font:inherit;font-size:13.5px;line-height:1.5;border:0;background:var(--bg);color:var(--ink);padding:6px 8px;border-radius:7px;margin:3px 0;cursor:pointer;overflow-wrap:anywhere}
+.nlist footer{border-top:1px solid var(--line);padding:8px 10px;display:flex;flex-wrap:wrap;gap:5px}.nlist footer button{font:inherit;font-size:12px;padding:4px 9px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.nlist textarea{width:100%;min-height:70px;font:12px var(--f-mono);border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}.nlist .msg{width:100%;font-size:12px;color:var(--muted)}
+.toc a.nbk::after{content:"🔖";margin-left:auto;font-size:11px}
+body.n-hide mark.nm{background:none!important;text-decoration:none!important}body.n-hide .nlayer{display:none}
+body.n-pen,body.n-pen *{cursor:crosshair!important;user-select:none;-webkit-user-select:none}body.n-pen{touch-action:none}body.n-note main,body.n-note main *{cursor:copy}body.n-erase main,body.n-erase main *{cursor:not-allowed}body.n-mark main{cursor:text}
+@media print{.nrail,.npop,.nlist{display:none}}
+body.n-erase .npen .hit{pointer-events:stroke}

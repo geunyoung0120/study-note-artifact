@@ -1,0 +1,54 @@
+/* ---- 그림(인라인 SVG) ---- */
+.fig{margin:20px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;color:var(--ink);font-family:var(--f-body)}
+.fig.wide svg{min-width:600px}
+.fig figcaption{font-size:13.5px;color:var(--muted);margin-top:10px;line-height:1.6}
+.fig svg text{fill:currentColor;font-size:13px}
+.fig svg .sm{font-size:11.5px}
+.fig svg .xs{font-size:10px}
+.fig svg .bo{font-weight:700}
+.fig svg .mono{font-family:var(--f-mono)}
+.fig svg text.mu{fill:var(--muted)}
+.fig svg text.ac{fill:var(--accent)}
+.fig svg text.bl{fill:var(--blue)}
+.fig svg text.okt{fill:var(--ok)}
+.fig svg text.badt{fill:var(--bad)}
+.fig svg text.wh{fill:#FFFFFF}
+.fig svg .b{fill:var(--surface);stroke:var(--muted);stroke-width:1.2}
+.fig svg .bf{fill:var(--code-bg);stroke:var(--muted);stroke-width:1.2}
+.fig svg .hl{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6}
+.fig svg .ch{fill:var(--blue-soft);stroke:var(--blue);stroke-width:1.6}
+.fig svg .okf{fill:var(--ok-soft);stroke:var(--ok);stroke-width:1.4}
+.fig svg .bad{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.4}
+.fig svg .wa{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.4}
+.fig svg .pad{fill:#727272;stroke:none}
+.fig svg .solidA{fill:var(--accent);stroke:none}
+.fig svg .solidB{fill:var(--blue);stroke:none}
+.fig svg .solidM{fill:var(--muted);stroke:none}
+.fig svg .solidL{fill:var(--line);stroke:none}
+.fig svg .fR{fill:#D64545;stroke:none}
+.fig svg .fG{fill:#3E9E5A;stroke:none}
+.fig svg .fB{fill:#3F6FD8;stroke:none}
+.fig svg .ln{stroke:var(--muted);stroke-width:1.4;fill:none}
+.fig svg .lnA{stroke:var(--accent);stroke-width:1.8;fill:none}
+.fig svg .lnB{stroke:var(--blue);stroke-width:1.8;fill:none}
+.fig svg .grid{stroke:var(--line);stroke-width:1;fill:none}
+.fig svg .gridA{stroke:var(--accent);stroke-width:.8;fill:none;opacity:.7}
+.fig svg .ah{fill:var(--muted)}
+.fig svg .ahA{fill:var(--accent)}
+
+/* ---- 객관식 문제 ---- */
+.q.mc{border-left-color:var(--warn)}
+.q.mc .qh{color:var(--warn)}
+.mc-choices{display:flex;flex-direction:column;gap:6px;margin:8px 0 2px}
+.mc-opt{display:flex;gap:10px;align-items:flex-start;text-align:left;font:inherit;font-size:15px;line-height:1.55;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.mc-opt:hover{border-color:var(--accent)}
+.mc-opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mc-n{font-family:var(--f-mono);font-size:12px;min-width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+.mc-opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.mc-opt.right .mc-n{border-color:var(--ok);color:var(--ok)}
+.mc-opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.mc-opt.wrong .mc-n{border-color:var(--bad);color:var(--bad)}
+.mc-fb{font-size:14px;margin:6px 0 0;font-weight:700;min-height:1px}
+.mc-fb.ok{color:var(--ok)}
+.mc-fb.no{color:var(--bad)}

@@ -44,11 +44,15 @@ def apply(h, edits, used):
         elif kind in ("start", "end"):
             br = f'<p class="bridge">{e[3]}</p>'
             if kind == "start":
-                g = s.find('<div class="goal"')
-                if g >= 0: k = s.index("</div>", g) + 6
-                else: k = s.index("</p>", s.find('<p class="lead"')) + 4
+                # 본문이 시작되기 전(첫 <h2> 앞)의 목표 상자·핵심 질문 상자 가운데 마지막 것 뒤, 없으면 도입문 뒤
+                h2 = s.find("<h2"); h2 = len(s) if h2 < 0 else h2
+                k = s.index("</p>", s.find('<p class="lead"')) + 4
+                for tag in ('<div class="goal"', '<div class="box kq"'):
+                    g = s.find(tag)
+                    if 0 <= g < h2: k = max(k, s.index("</div>", g) + 6)
             else:
-                k = s.find('<p class="gotit"')
+                # 마지막 한 줄 정리 앞, 없으면 첫 문제 앞
+                k = s.rfind('<p class="gotit"')
                 if k < 0: k = s.find('<div class="q')
                 if k < 0: raise SystemExit(f"[story] {src} {pid}: end 자리를 못 찾음")
             s = s[:k] + br + s[k:]

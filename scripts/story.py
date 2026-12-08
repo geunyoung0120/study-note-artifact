@@ -13,7 +13,9 @@ BRIDGE_CSS = ".bridge{border-left:3px solid var(--accent);padding:.15em 0 .15em 
 
 def load(src_dir):
     out = []
+    only = os.environ.get("STORY_ONLY")  # 여러 사람이 나눠 쓸 때 자기 파일만 시험: STORY_ONLY=story_k1.py
     for f in sorted(glob.glob(os.path.join(src_dir, "story*.py"))):
+        if only and os.path.basename(f) not in only.split(","): continue
         spec = importlib.util.spec_from_file_location(os.path.basename(f)[:-3], f)
         m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
         out += [(os.path.basename(f),) + tuple(e) for e in getattr(m, "STORY", [])]

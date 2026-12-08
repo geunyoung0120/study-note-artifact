@@ -50,5 +50,6 @@ main{max-width:min(980px,100%)}.wrap{max-width:1370px}
 .sbs{container-type:inline-size;margin:26px 0}
 .sbs-in{display:block}.sbs-t>h2:first-child{margin-top:18px}.sbs-f .fig{margin:0;padding:10px 12px}.sbs-f .fig figcaption{margin-top:6px}
 .sbs-f svg{cursor:zoom-in}
-@container (min-width:760px){.sbs-in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}.sbs-t>h2:first-child{margin-top:0;padding-top:0;border-top:0}.sbs-t p:first-of-type{margin-top:8px}.sbs-f .fig svg{min-width:0!important;width:100%}.sbs-f .fig{overflow:visible}.sbs-in.big{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)}}
+/* 그림 위, 설명 아래로 세로로 쌓는다(사용자: 가로 배치는 시선이 갈라져 읽기 어렵다) */
+.sbs-f{margin-bottom:14px}.sbs-f .fig svg{display:block;margin:0 auto;max-height:460px}.sbs-t>h2:first-child{margin-top:8px}
 .figzoom{position:fixed;inset:0;z-index:70;background:rgba(8,12,16,.72);display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}.figzoom>div{background:var(--surface);color:var(--ink);border-radius:12px;padding:16px;width:min(1200px,100%);max-height:100%;overflow:auto}.figzoom svg{display:block;width:100%;height:auto;font-family:var(--f-body)}

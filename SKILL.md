@@ -85,6 +85,9 @@ CLI를 다시 열면 이전 대화가 남아 있지 않다. 그래서 `~/Documen
 | 사례 카드 | `CASES((key,제목,설명),…)` | 사건·제품 비교 |
 | 위젯 | `W("이름")` | `NV.T`, `NV.W`로 등록. 아래 "직접 해보기" |
 | 한 줄 정리 | `GOT(문장)` | 단원 끝, 문제 바로 앞 |
+| 핵심 질문 | `<div class="box kq"><span class="lvl lv-core">필수</span><b>핵심 질문</b><p>…</p></div>` | `lv-deep`이면 심화. 대단원 첫 쪽 핵심 질문은 `scripts/bigblock.py`가 붙인다 |
+| 대비 | `.box.me`(나와의 연결) `.box.con`(반대 관점) | 대비 쪽·쪽 끝에만(2-1절) |
+| 먼저 읽기 쪽 | `<section class="page read" …><div class="story">…</div>` | 대단원 맨 앞 이야기 쪽(6-2절) |
 
 **HTML 안 코드는 이스케이프한다**: `<` → `&lt;`, `>` → `&gt;`, `&` → `&amp;`. (파이썬 비교식 `>`나 버전 범위 `<2.5`에서 자주 깨진다.)
 
@@ -220,7 +223,7 @@ CLI를 다시 열면 이전 대화가 남아 있지 않다. 그래서 `~/Documen
 - 마크업: `<section class="page read" id="read-N" data-group="그 대단원" data-num="읽기" data-title="N. 먼저 읽기 · 부제">`. 대단원 첫 쪽 바로 앞에 둔다. 그러면 대단원 핵심 질문 상자가 이 쪽 맨 위에 붙는다. `check_qrule.py`는 `read-` 쪽을 검사하지 않는다. 대단원 쪽 수(4쪽 등)에는 세지 않는다.
 - 구조: eyebrow "먼저 읽기 · 약 10분" → 제목 → lead("문제도, 외울 것도 없는 쪽입니다. 흐름만 잡으세요") → `<div class="story">` 안에 소제목 5~7개와 문단 → 마지막 `<p class="next">`에 다음 쪽들이 각각 무엇을 확인하는지 한 줄씩.
 - 글: 사람·사건·질문이 앞 문단에서 다음 문단으로 이어지는 이야기다. "왜 그 질문이 생겼나 → 그 답이 무엇을 바꿨나 → 무엇이 남았나"를 따라간다. 개념 나열 금지, 짧은 문장, 핵심 개념은 굵게 하고 그 자리에서 풀어 말한다. 원문 위치 번호·통계 표·공식은 뒤 쪽 몫이다. **사실은 그 대단원 본문에 나온 것만** 쓴다. 3,500~5,000자.
-- 보기: 그림·위젯·상자·문제 없이 사진만 2~4장 작게(`PH(key, 캡션, "small")`, 최대 폭 240px). 글은 폭 720px, 줄 간격 2로 책처럼 보이게 한다. CSS:
+- 보기: 그림·위젯·상자·문제 없이 사진만 2~4장 작게(`PH(key, 캡션, "small")`, 최대 폭 240px). 인물은 이미 쓰는 작은 얼굴 사진을 쓴다(큰 사진을 새로 넣으면 노트가 수 MB 커진다). 글은 폭 720px, 줄 간격 2로 책처럼 보이게 한다. CSS는 template.html에 들어 있다:
   `.page.read .story{max-width:720px;margin:0 auto}.page.read .story p{font-size:1.06em;line-height:2;margin:0 0 1.15em}.page.read .ph.small{max-width:240px;margin:.4em auto 1.2em}.page.read .ph.small img{max-height:280px;width:100%;object-fit:cover}.page.read .story .next{color:var(--muted);font-size:.95em;border-top:1px solid var(--line);padding-top:1em;margin-top:2em}`
 
 ### 7. 용어와 문체 — 완전 초보 기준
